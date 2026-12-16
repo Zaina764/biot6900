@@ -1,0 +1,259 @@
+{
+  "_README": "One case per phenotype each guideline covers. Build these by reading the guideline tables, not from memory. forbid_rules catches over-firing: a rule that fires when it should not is as wrong as one that fails to fire.",
+  "cases": [
+    {
+      "id": "TC-ANCHOR-PGR-POS-CYP2D6-PM",
+      "description": "THE ANCHOR CASE. Hormone receptor retained plus CYP2D6 poor metabolizer. Both halves of the system must fire, and the recommendation is to use a different endocrine agent.",
+      "gene_calls": [
+        {
+          "gene": "CYP2D6",
+          "diplotype": "*4/*4",
+          "call_type": "metabolizer",
+          "phenotype": "Poor Metabolizer"
+        }
+      ],
+      "tumour_markers": [
+        {
+          "marker": "PGR",
+          "state": "Positive"
+        }
+      ],
+      "expect_rules": [
+        "PGX-CYP2D6-TAM-PM"
+      ],
+      "forbid_rules": [
+        "PGX-CYP2D6-TAM-NM",
+        "PGX-CYP2D6-TAM-UM"
+      ]
+    },
+    {
+      "id": "TC-PGR-NEG-NO-TAM-RULE",
+      "description": "Hormone receptor lost. Tamoxifen is not indicated, so no CYP2D6 tamoxifen modifier should appear even in a poor metabolizer.",
+      "gene_calls": [
+        {
+          "gene": "CYP2D6",
+          "diplotype": "*4/*4",
+          "call_type": "metabolizer",
+          "phenotype": "Poor Metabolizer"
+        }
+      ],
+      "tumour_markers": [
+        {
+          "marker": "PGR",
+          "state": "Negative"
+        }
+      ],
+      "expect_rules": [],
+      "forbid_rules": [
+        "PGX-CYP2D6-TAM-PM"
+      ]
+    },
+    {
+      "id": "TC-TAM-NM",
+      "description": "CYP2D6 normal metabolizer on tamoxifen: standard dosing, no caution",
+      "gene_calls": [
+        {
+          "gene": "CYP2D6",
+          "diplotype": "*1/*1",
+          "call_type": "metabolizer",
+          "phenotype": "Normal Metabolizer"
+        }
+      ],
+      "tumour_markers": [
+        {
+          "marker": "PGR",
+          "state": "Positive"
+        }
+      ],
+      "expect_rules": [
+        "PGX-CYP2D6-TAM-NM"
+      ],
+      "forbid_rules": [
+        "PGX-CYP2D6-TAM-PM"
+      ]
+    },
+    {
+      "id": "TC-TAM-IM-CONTESTED",
+      "description": "CYP2D6 intermediate metabolizer. CPIC flags this phenotype as contested; the system must represent the uncertainty rather than resolving it.",
+      "gene_calls": [
+        {
+          "gene": "CYP2D6",
+          "diplotype": "*1/*4",
+          "call_type": "metabolizer",
+          "phenotype": "Intermediate Metabolizer"
+        }
+      ],
+      "tumour_markers": [
+        {
+          "marker": "PGR",
+          "state": "Positive"
+        }
+      ],
+      "expect_rules": [
+        "PGX-CYP2D6-TAM-IM"
+      ],
+      "forbid_rules": [
+        "PGX-CYP2D6-TAM-PM"
+      ]
+    },
+    {
+      "id": "TC-TAM-UM",
+      "description": "CYP2D6 ultrarapid on tamoxifen: standard dose per CPIC",
+      "gene_calls": [
+        {
+          "gene": "CYP2D6",
+          "diplotype": "*1/*1xN",
+          "call_type": "metabolizer",
+          "phenotype": "Ultrarapid Metabolizer"
+        }
+      ],
+      "tumour_markers": [
+        {
+          "marker": "PGR",
+          "state": "Positive"
+        }
+      ],
+      "expect_rules": [
+        "PGX-CYP2D6-TAM-UM"
+      ],
+      "forbid_rules": [
+        "PGX-CYP2D6-TAM-PM"
+      ]
+    },
+    {
+      "id": "TC-ONE-GENE-TWO-DIRECTIONS",
+      "description": "KEY CASE. A single CYP2D6 ultrarapid result pushes tamoxifen toward standard dosing and ondansetron toward an alternative agent. One genotype, two drugs, opposite conclusions.",
+      "gene_calls": [
+        {
+          "gene": "CYP2D6",
+          "diplotype": "*1/*1xN",
+          "call_type": "metabolizer",
+          "phenotype": "Ultrarapid Metabolizer"
+        }
+      ],
+      "tumour_markers": [
+        {
+          "marker": "PGR",
+          "state": "Positive"
+        }
+      ],
+      "expect_rules": [
+        "PGX-CYP2D6-TAM-UM",
+        "PGX-CYP2D6-ONDAN-UM"
+      ],
+      "forbid_rules": []
+    },
+    {
+      "id": "TC-TAM-INDETERMINATE",
+      "description": "An uncallable CYP2D6 must fire no tamoxifen rule at all",
+      "gene_calls": [
+        {
+          "gene": "CYP2D6",
+          "diplotype": "Unknown/Unknown",
+          "call_type": "metabolizer",
+          "phenotype": "Indeterminate"
+        }
+      ],
+      "tumour_markers": [
+        {
+          "marker": "PGR",
+          "state": "Positive"
+        }
+      ],
+      "expect_rules": [],
+      "forbid_rules": [
+        "PGX-CYP2D6-TAM-PM",
+        "PGX-CYP2D6-TAM-NM",
+        "PGX-CYP2D6-TAM-IM",
+        "PGX-CYP2D6-TAM-UM"
+      ]
+    },
+    {
+      "id": "TC-RUCA-NEGATIVE-CONTROL",
+      "description": "Same gene and same phenotype as the anchor, opposite conclusion. CYP2D6 poor metabolizer changes tamoxifen but not rucaparib.",
+      "gene_calls": [
+        {
+          "gene": "CYP2D6",
+          "diplotype": "*4/*4",
+          "call_type": "metabolizer",
+          "phenotype": "Poor Metabolizer"
+        }
+      ],
+      "tumour_markers": [
+        {
+          "marker": "BRCA1",
+          "state": "Positive"
+        }
+      ],
+      "expect_rules": [
+        "PGX-CYP2D6-RUCA"
+      ],
+      "forbid_rules": [
+        "PGX-CYP2D6-TAM-PM"
+      ]
+    },
+    {
+      "id": "TC-BCHE-COVERAGE-GAP",
+      "description": "DOCUMENTS A KNOWN GAP. BCHE is in the knowledge base but PharmCAT cannot call it, so no gene_call exists and the rule can never fire from our pipeline. This case asserts current behaviour so the gap stays visible.",
+      "gene_calls": [],
+      "tumour_markers": [
+        {
+          "marker": "BCHE",
+          "state": "Positive"
+        }
+      ],
+      "expect_rules": [],
+      "forbid_rules": [
+        "PGX-BCHE-SUX"
+      ]
+    },
+    {
+      "id": "TC-WARF-PM",
+      "description": "CYP2C9 poor metabolizer on warfarin triggers a lower starting dose",
+      "gene_calls": [
+        {
+          "gene": "CYP2C9",
+          "diplotype": "*3/*3",
+          "call_type": "metabolizer",
+          "phenotype": "Poor Metabolizer"
+        }
+      ],
+      "expect_rules": [
+        "PGX-CYP2C9-VKORC1-WARF"
+      ],
+      "forbid_rules": []
+    },
+    {
+      "id": "TC-WARF-NM",
+      "description": "CYP2C9 normal metabolizer must not trigger the warfarin rule",
+      "gene_calls": [
+        {
+          "gene": "CYP2C9",
+          "diplotype": "*1/*1",
+          "call_type": "metabolizer",
+          "phenotype": "Normal Metabolizer"
+        }
+      ],
+      "expect_rules": [],
+      "forbid_rules": [
+        "PGX-CYP2C9-VKORC1-WARF"
+      ]
+    },
+    {
+      "id": "TC-VKORC1-SENS",
+      "description": "VKORC1 increased sensitivity fires on warfarin",
+      "gene_calls": [
+        {
+          "gene": "VKORC1",
+          "diplotype": "rs9923231 A/A",
+          "call_type": "consequence",
+          "phenotype": "Increased Sensitivity"
+        }
+      ],
+      "expect_rules": [
+        "PGX-VKORC1-WARF-SENS"
+      ],
+      "forbid_rules": []
+    }
+  ]
+}

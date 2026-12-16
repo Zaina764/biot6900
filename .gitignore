@@ -5,3 +5,9 @@ module4/structures/
 Module 5/data/
 Module 6/data/
 .env
+capstone/raw/
+capstone/work/
+capstone/out/
+capstone/__pycache__/
+*.vcf.gz
+*.vcf.gz.tbi
