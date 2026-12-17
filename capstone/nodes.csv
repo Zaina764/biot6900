@@ -1,0 +1,57 @@
+id,kind,name,verified,source
+4:e1cd6347-853b-4129-9f47-f71af088b25c:0,Marker,PGR,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:1,Drug,tamoxifen,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:2,Gene,PGR,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:3,Guideline,IND-PGR-POS-TAM,True,https://cpicpgx.org/guidelines/cpic-guideline-for-tamoxifen-based-on-cyp2d6-genotype/
+4:e1cd6347-853b-4129-9f47-f71af088b25c:4,Drug,aromatase inhibitor,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:5,Guideline,IND-PGR-NEG-NOTE,False,https://www.clinpgx.org/
+4:e1cd6347-853b-4129-9f47-f71af088b25c:6,Marker,BCHE,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:7,Drug,succinylcholine,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:8,Gene,BCHE,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:9,Guideline,IND-BCHE-LOW-SUX,False,https://www.clinpgx.org/
+4:e1cd6347-853b-4129-9f47-f71af088b25c:10,Marker,BRCA1,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:11,Drug,olaparib,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:12,Gene,BRCA1,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:13,Guideline,IND-BRCA1-PARP,False,https://www.accessdata.fda.gov/scripts/cder/daf/
+4:e1cd6347-853b-4129-9f47-f71af088b25c:14,Marker,BRCA2,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:15,Gene,BRCA2,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:16,Guideline,IND-BRCA2-PARP,False,https://www.accessdata.fda.gov/scripts/cder/daf/
+4:e1cd6347-853b-4129-9f47-f71af088b25c:17,Marker,HRD,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:18,Drug,niraparib,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:19,Gene,HRD,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:20,Guideline,IND-HRD-PARP,False,https://www.accessdata.fda.gov/scripts/cder/daf/
+4:e1cd6347-853b-4129-9f47-f71af088b25c:21,Drug,rucaparib,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:22,Guideline,IND-BRCA-RUCA,False,https://www.accessdata.fda.gov/scripts/cder/daf/
+4:e1cd6347-853b-4129-9f47-f71af088b25c:23,Marker,FGFR2,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:24,Drug,erdafitinib,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:25,Gene,FGFR2,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:26,Guideline,IND-FGFR2-ERDA,False,https://dailymed.nlm.nih.gov/
+4:e1cd6347-853b-4129-9f47-f71af088b25c:27,Gene,CYP2D6,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:28,Guideline,PGX-CYP2D6-TAM-PM,True,https://cpicpgx.org/guidelines/cpic-guideline-for-tamoxifen-based-on-cyp2d6-genotype/
+4:e1cd6347-853b-4129-9f47-f71af088b25c:29,Guideline,PGX-CYP2D6-TAM-IM,True,https://cpicpgx.org/guidelines/cpic-guideline-for-tamoxifen-based-on-cyp2d6-genotype/
+4:e1cd6347-853b-4129-9f47-f71af088b25c:30,Guideline,PGX-CYP2D6-TAM-UM,True,https://cpicpgx.org/guidelines/cpic-guideline-for-tamoxifen-based-on-cyp2d6-genotype/
+4:e1cd6347-853b-4129-9f47-f71af088b25c:31,Guideline,PGX-CYP2D6-TAM-NM,True,https://cpicpgx.org/guidelines/cpic-guideline-for-tamoxifen-based-on-cyp2d6-genotype/
+4:e1cd6347-853b-4129-9f47-f71af088b25c:32,Guideline,PGX-BCHE-SUX,False,https://www.clinpgx.org/
+4:e1cd6347-853b-4129-9f47-f71af088b25c:33,Drug,warfarin,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:34,Gene,CYP2C9,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:35,Guideline,PGX-CYP2C9-VKORC1-WARF,False,https://cpicpgx.org/guidelines/guideline-for-warfarin-and-cyp2c9-and-vkorc1/
+4:e1cd6347-853b-4129-9f47-f71af088b25c:36,Gene,VKORC1,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:37,Guideline,PGX-VKORC1-WARF-SENS,False,https://cpicpgx.org/guidelines/guideline-for-warfarin-and-cyp2c9-and-vkorc1/
+4:e1cd6347-853b-4129-9f47-f71af088b25c:38,Drug,ondansetron,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:39,Guideline,PGX-CYP2D6-ONDAN-UM,False,https://cpicpgx.org/guidelines/cpic-guideline-for-ondansetron-and-tropisetron-based-on-cyp2d6-genotype/
+4:e1cd6347-853b-4129-9f47-f71af088b25c:40,Drug,irinotecan,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:41,Gene,UGT1A1,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:42,Guideline,PGX-UGT1A1-IRINO,False,https://cpicpgx.org/guidelines/
+4:e1cd6347-853b-4129-9f47-f71af088b25c:43,Drug,simvastatin,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:44,Gene,SLCO1B1,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:45,Guideline,PGX-SLCO1B1-SIMVA,False,https://cpicpgx.org/guidelines/cpic-guideline-for-statins/
+4:e1cd6347-853b-4129-9f47-f71af088b25c:46,Guideline,PGX-CYP2D6-RUCA,False,https://pmc.ncbi.nlm.nih.gov/articles/PMC6585632
+4:e1cd6347-853b-4129-9f47-f71af088b25c:47,Guideline,PGX-CYP2C9-ERDA-PM,False,https://dailymed.nlm.nih.gov/
+4:e1cd6347-853b-4129-9f47-f71af088b25c:48,Drug,paclitaxel,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:49,Gene,CYP2C8,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:50,Guideline,PGX-CYP2C8-PACLI,False,https://www.clinpgx.org/
+4:e1cd6347-853b-4129-9f47-f71af088b25c:51,Disease,Ovarian cancer,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:52,Guideline,PGX-CYP2D6-TAM-AS1,False,https://cpicpgx.org/guidelines/cpic-guideline-for-tamoxifen-based-on-cyp2d6-genotype/
+4:e1cd6347-853b-4129-9f47-f71af088b25c:54,EvidenceLevel,Tier 1,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:55,EvidenceLevel,Tier 2,,
+4:e1cd6347-853b-4129-9f47-f71af088b25c:56,EvidenceLevel,Tier 3,,
