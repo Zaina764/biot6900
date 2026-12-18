@@ -1,0 +1,32 @@
+src,rel,dst,pvalue,source,confidence
+FGFR2,ASSOCIATED_WITH,Ovarian carcinoma,4.000000000000001e-254,Module 2 (CPTAC-OV + GWAS),GWAS-supported
+HSPB7,ASSOCIATED_WITH,Ovarian carcinoma,7.0000000000000015e-09,Module 2 (CPTAC-OV + GWAS),GWAS-supported
+SYNPO2,ASSOCIATED_WITH,Ovarian carcinoma,3.0000000000000013e-06,Module 2 (CPTAC-OV + GWAS),GWAS-supported
+SGCG,ASSOCIATED_WITH,Ovarian carcinoma,7.000000000000002e-06,Module 2 (CPTAC-OV + GWAS),GWAS-supported
+DMD,ASSOCIATED_WITH,Ovarian carcinoma,4.000000000000001e-07,Module 2 (CPTAC-OV + GWAS),GWAS-supported
+CD248,ASSOCIATED_WITH,Ovarian carcinoma,6.000000000000003e-09,Module 2 (CPTAC-OV + GWAS),GWAS-supported
+THSD7A,ASSOCIATED_WITH,Ovarian carcinoma,1e-07,Module 2 (CPTAC-OV + GWAS),GWAS-supported
+VIT,ASSOCIATED_WITH,Ovarian carcinoma,8.000000000000003e-06,Module 2 (CPTAC-OV + GWAS),GWAS-supported
+TUBA1C,ASSOCIATED_WITH,Ovarian carcinoma,9.000000000000007e-07,Module 2 (CPTAC-OV + GWAS),GWAS-supported
+CCDC170,ASSOCIATED_WITH,Ovarian carcinoma,4.000000000000001e-06,Module 2 (CPTAC-OV + GWAS),GWAS-supported
+CD44,ASSOCIATED_WITH,Ovarian carcinoma,9.000000000000007e-06,Module 2 (CPTAC-OV + GWAS),GWAS-supported
+RALY,ASSOCIATED_WITH,Ovarian carcinoma,2.0000000000000004e-08,Module 2 (CPTAC-OV + GWAS),GWAS-supported
+LMNA,ASSOCIATED_WITH,Ovarian carcinoma,2.0000000000000003e-06,Module 2 (CPTAC-OV + GWAS),GWAS-supported
+MECOM,ASSOCIATED_WITH,Ovarian carcinoma,2.0000000000000002e-07,Module 2 (CPTAC-OV + GWAS),GWAS-supported
+DCLK1,ASSOCIATED_WITH,Ovarian carcinoma,6.000000000000003e-06,Module 2 (CPTAC-OV + GWAS),GWAS-supported
+Ovarian carcinoma,HAS_PHENOTYPE,Ascites,,HPO,curated
+Ovarian carcinoma,HAS_PHENOTYPE,Abdominal distention,,HPO,curated
+Ovarian carcinoma,HAS_PHENOTYPE,Pelvic mass,,HPO,curated
+Ovarian carcinoma,HAS_PHENOTYPE,Abnormal vaginal bleeding,,HPO,curated
+FGFR2,PARTICIPATES_IN,Signaling by FGFR2,,Reactome,curated
+DMD,PARTICIPATES_IN,Striated Muscle Contraction,,Reactome,curated
+SGCG,PARTICIPATES_IN,Striated Muscle Contraction,,Reactome,curated
+Erdafitinib,TARGETS,FGFR2,,Open Targets / ChEMBL,high
+Pemigatinib,TARGETS,FGFR2,,Open Targets / ChEMBL,high
+Futibatinib,TARGETS,FGFR2,,Open Targets / ChEMBL,high
+Endometrial carcinoma,HAS_PHENOTYPE,Pelvic mass,,HPO,curated
+Endometrial carcinoma,HAS_PHENOTYPE,Abnormal vaginal bleeding,,HPO,curated
+FGFR2,ASSOCIATED_WITH,Endometrial carcinoma,,Open Targets,literature
+PIK3CA,ASSOCIATED_WITH,Endometrial carcinoma,,Open Targets,literature
+Lenvatinib,TARGETS,FGFR2,,Open Targets / ChEMBL,high
+Alpelisib,TARGETS,PIK3CA,,Open Targets / ChEMBL,high
