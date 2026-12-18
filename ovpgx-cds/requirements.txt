@@ -1,0 +1,17 @@
+# OvPGx-CDS
+# bcftools and htslib are NOT pip packages:
+#   conda install -c bioconda bcftools htslib
+# PharmCAT runs via Docker:
+#   docker pull pgkb/pharmcat:latest
+
+# ZAI (F1-F4)
+pandas>=2.0
+cyvcf2>=0.30
+
+# YD (F5-F8)
+neo4j>=5.14
+streamlit>=1.30
+requests>=2.31
+
+# both
+pytest>=7.0

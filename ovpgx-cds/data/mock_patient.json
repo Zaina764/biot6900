@@ -1,0 +1,169 @@
+{
+  "patient_id": "MOCK001",
+  "schema_version": "1.0.0",
+  "super_population": "EUR",
+  "population": "GBR",
+  "synthetic_genotype": true,
+  "gene_calls": [
+    {
+      "gene": "CYP2D6",
+      "diplotype": "*4/*4",
+      "call_type": "metabolizer",
+      "phenotype": "Poor Metabolizer",
+      "activity_score": 0.0,
+      "missing_positions": [],
+      "warnings": [
+        "constructed genotype for the anchor case"
+      ],
+      "source": "pharmcat"
+    },
+    {
+      "gene": "CYP2C9",
+      "diplotype": "*1/*3",
+      "call_type": "metabolizer",
+      "phenotype": "Intermediate Metabolizer",
+      "activity_score": 1.5,
+      "missing_positions": [],
+      "warnings": [],
+      "source": "pharmcat"
+    },
+    {
+      "gene": "VKORC1",
+      "diplotype": "rs9923231 A/A",
+      "call_type": "consequence",
+      "phenotype": "Increased Sensitivity",
+      "activity_score": null,
+      "missing_positions": [],
+      "warnings": [],
+      "source": "pharmcat"
+    },
+    {
+      "gene": "CYP2C19",
+      "diplotype": "*1/*2",
+      "call_type": "metabolizer",
+      "phenotype": "Intermediate Metabolizer",
+      "activity_score": 1.0,
+      "missing_positions": [],
+      "warnings": [],
+      "source": "pharmcat"
+    },
+    {
+      "gene": "UGT1A1",
+      "diplotype": "*1/*1",
+      "call_type": "metabolizer",
+      "phenotype": "Normal Metabolizer",
+      "activity_score": null,
+      "missing_positions": [],
+      "warnings": [],
+      "source": "pharmcat"
+    },
+    {
+      "gene": "SLCO1B1",
+      "diplotype": "*1/*1",
+      "call_type": "consequence",
+      "phenotype": "Normal Sensitivity",
+      "activity_score": null,
+      "missing_positions": [],
+      "warnings": [],
+      "source": "pharmcat"
+    },
+    {
+      "gene": "CYP2C8",
+      "diplotype": "Unknown/Unknown",
+      "call_type": "metabolizer",
+      "phenotype": "Indeterminate",
+      "activity_score": null,
+      "missing_positions": [],
+      "warnings": [
+        "positions absent from input VCF"
+      ],
+      "source": "pharmcat"
+    }
+  ],
+  "tumour_markers": [
+    {
+      "marker": "PGR",
+      "state": "Positive",
+      "variant": "expression retained",
+      "clinvar_significance": null,
+      "cadd_phred": null,
+      "revel": null,
+      "alphamissense": null,
+      "notes": "ANCHOR. Endocrine therapy on the table; CYP2D6 then decides which agent.",
+      "source": "tcga-ov+clinvar"
+    },
+    {
+      "marker": "GREB1",
+      "state": "Positive",
+      "variant": null,
+      "clinvar_significance": null,
+      "cadd_phred": null,
+      "revel": null,
+      "alphamissense": null,
+      "notes": "Oestrogen-regulated; corroborates the hormone axis. RNA/protein discordant in our data.",
+      "source": "tcga-ov+clinvar"
+    },
+    {
+      "marker": "BCHE",
+      "state": "Negative",
+      "variant": null,
+      "clinvar_significance": null,
+      "cadd_phred": null,
+      "revel": null,
+      "alphamissense": null,
+      "notes": null,
+      "source": "tcga-ov+clinvar"
+    },
+    {
+      "marker": "BRCA1",
+      "state": "Negative",
+      "variant": null,
+      "clinvar_significance": null,
+      "cadd_phred": null,
+      "revel": null,
+      "alphamissense": null,
+      "notes": null,
+      "source": "tcga-ov+clinvar"
+    },
+    {
+      "marker": "BRCA2",
+      "state": "Negative",
+      "variant": null,
+      "clinvar_significance": null,
+      "cadd_phred": null,
+      "revel": null,
+      "alphamissense": null,
+      "notes": null,
+      "source": "tcga-ov+clinvar"
+    },
+    {
+      "marker": "HRD",
+      "state": "Negative",
+      "variant": null,
+      "clinvar_significance": null,
+      "cadd_phred": null,
+      "revel": null,
+      "alphamissense": null,
+      "notes": "Composite signature, not a single variant.",
+      "source": "tcga-ov+clinvar"
+    },
+    {
+      "marker": "FGFR2",
+      "state": "Negative",
+      "variant": null,
+      "clinvar_significance": null,
+      "cadd_phred": null,
+      "revel": null,
+      "alphamissense": null,
+      "notes": null,
+      "source": "tcga-ov+clinvar"
+    }
+  ],
+  "provenance": {
+    "genotype_source": "hand-written mock, not a real sample",
+    "caller": "none",
+    "purpose": "unblocks YD before PharmCAT is running",
+    "anchor": "PGR positive + CYP2D6 poor metabolizer -> tamoxifen decision",
+    "tumour_markers_synthetic": true
+  }
+}

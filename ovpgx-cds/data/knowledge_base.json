@@ -1,0 +1,322 @@
+{
+  "_README": [
+    "Every rule starts verified:false. YD must open the source, confirm the",
+    "recommendation text against the actual guideline, replace the action",
+    "text with the guideline's own wording, and set verified:true.",
+    "The engine withholds unverified rules unless --allow-unverified.",
+    "",
+    "No specific doses are written here on purpose, with one exception",
+    "(tamoxifen 40 mg/day) which is quoted directly from the CPIC table and",
+    "still needs verifying at the source before use."
+  ],
+
+  "schema_version": "1.1.0",
+
+  "anchor_target": "PGR",
+  "secondary_target": "BCHE",
+
+  "_anchor_note": [
+    "PGR ranked #2 in our own multi-omics integration. GREB1 (#15) and MAOA",
+    "(#5) are also oestrogen-regulated, so the hormone axis is a theme the",
+    "pipeline surfaced rather than one we imposed. PGR status guides",
+    "endocrine therapy; tamoxifen is activated by CYP2D6; CPIC has a Level A",
+    "guideline for that pair. Target and pharmacogene therefore meet at a",
+    "Tier 1 decision.",
+    "",
+    "BCHE (#13) is the secondary arm. Low butyrylcholinesterase prolongs",
+    "paralysis after succinylcholine, and these patients have debulking",
+    "surgery. Our data shows BCHE strongly down (log2fc -8.3).",
+    "",
+    "FGFR2 is retained only as a demoted third arm: it did not appear in our",
+    "top 15, so it is no longer load-bearing."
+  ],
+
+  "tiers": {
+    "1": "CPIC Level A - published clinical guideline",
+    "2": "FDA label - pharmacogenomic statement, no CPIC guideline",
+    "3": "Research only - literature evidence, not actionable"
+  },
+
+  "indications": [
+    {
+      "id": "IND-PGR-POS-TAM",
+      "marker": "PGR",
+      "state": "Positive",
+      "drug": "tamoxifen",
+      "drug_class": "selective oestrogen receptor modulator",
+      "action": "Hormone receptor expression retained. Endocrine therapy may be considered.",
+      "tier": 1,
+      "source": "https://cpicpgx.org/guidelines/cpic-guideline-for-tamoxifen-based-on-cyp2d6-genotype/",
+      "caveat": "The CPIC tamoxifen guideline was developed for breast cancer. Applying it to ovarian carcinoma is an extension beyond its stated scope. State this explicitly in the report.",
+      "verified": false
+    },
+    {
+      "id": "IND-PGR-NEG-NOTE",
+      "marker": "PGR",
+      "state": "Negative",
+      "drug": "aromatase inhibitor",
+      "drug_class": "aromatase inhibitor",
+      "action": "Hormone receptor expression lost or reduced. Benefit from endocrine therapy is less likely. If endocrine therapy is pursued, an aromatase inhibitor avoids the CYP2D6 activation step entirely.",
+      "tier": 3,
+      "source": "https://www.clinpgx.org/",
+      "caveat": "Our cohort shows PGR strongly downregulated, so this is the branch most patients will take. A recommendation against a therapy is still a recommendation; do not treat it as a null result.",
+      "verified": false
+    },
+    {
+      "id": "IND-BCHE-LOW-SUX",
+      "marker": "BCHE",
+      "state": "Positive",
+      "drug": "succinylcholine",
+      "drug_class": "depolarising neuromuscular blocker",
+      "action": "Reduced butyrylcholinesterase activity. Prolonged neuromuscular blockade is possible if succinylcholine is used for induction. Flag to anaesthesia before debulking surgery.",
+      "tier": 2,
+      "source": "https://www.clinpgx.org/",
+      "caveat": "Our evidence is tumour expression, not germline genotype, and PharmCAT does not call BCHE. Expression and genotype are different claims. Do not conflate them.",
+      "verified": false
+    },
+    {
+      "id": "IND-BRCA1-PARP",
+      "marker": "BRCA1",
+      "state": "Positive",
+      "drug": "olaparib",
+      "drug_class": "PARP inhibitor",
+      "action": "BRCA1 alteration present. PARP inhibitor therapy is indicated per label and guidelines.",
+      "tier": 1,
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/",
+      "verified": false
+    },
+    {
+      "id": "IND-BRCA2-PARP",
+      "marker": "BRCA2",
+      "state": "Positive",
+      "drug": "olaparib",
+      "drug_class": "PARP inhibitor",
+      "action": "BRCA2 alteration present. PARP inhibitor therapy is indicated per label and guidelines.",
+      "tier": 1,
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/",
+      "verified": false
+    },
+    {
+      "id": "IND-HRD-PARP",
+      "marker": "HRD",
+      "state": "Positive",
+      "drug": "niraparib",
+      "drug_class": "PARP inhibitor",
+      "action": "Homologous recombination deficiency present. PARP inhibitor maintenance may be considered.",
+      "tier": 1,
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/",
+      "verified": false
+    },
+    {
+      "id": "IND-BRCA-RUCA",
+      "marker": "BRCA1",
+      "state": "Positive",
+      "drug": "rucaparib",
+      "drug_class": "PARP inhibitor",
+      "action": "BRCA alteration present. Rucaparib is an alternative PARP inhibitor option.",
+      "tier": 1,
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/",
+      "note": "Kept deliberately as the negative-control arm. See PGX-CYP2D6-RUCA.",
+      "verified": false
+    },
+    {
+      "id": "IND-FGFR2-ERDA",
+      "marker": "FGFR2",
+      "state": "Positive",
+      "drug": "erdafitinib",
+      "drug_class": "FGFR inhibitor",
+      "action": "FGFR alteration present. FGFR inhibitor therapy may be considered.",
+      "tier": 2,
+      "source": "https://dailymed.nlm.nih.gov/",
+      "caveat": "Demoted arm. FGFR2 did not appear in our top 15, and erdafitinib is approved for urothelial carcinoma, not ovarian. Retained to show the system generalises beyond its anchor.",
+      "verified": false
+    }
+  ],
+
+  "supportive_drugs": [
+    {
+      "drug": "warfarin",
+      "reason": "Venous thromboembolism is common in ovarian carcinoma. Our own data shows PROS1 (Protein S, an endogenous anticoagulant) downregulated at rank 6, which is consistent with a prothrombotic state.",
+      "always_consider": true
+    },
+    {
+      "drug": "ondansetron",
+      "reason": "Antiemetic given routinely with platinum-taxane chemotherapy.",
+      "always_consider": true
+    },
+    {
+      "drug": "paclitaxel",
+      "reason": "First-line chemotherapy backbone.",
+      "always_consider": true
+    },
+    {
+      "drug": "succinylcholine",
+      "reason": "Used for induction at debulking surgery.",
+      "always_consider": true
+    },
+    {
+      "drug": "simvastatin",
+      "reason": "Common comorbidity medication in this age group.",
+      "always_consider": false
+    },
+    {
+      "drug": "irinotecan",
+      "reason": "Used in some later-line regimens.",
+      "always_consider": false
+    }
+  ],
+
+  "pgx_rules": [
+    {
+      "id": "PGX-CYP2D6-TAM-PM",
+      "gene": "CYP2D6",
+      "phenotypes": ["Poor Metabolizer"],
+      "drug": "tamoxifen",
+      "severity": "caution",
+      "action": "Reduced conversion of tamoxifen to endoxifen, its active metabolite. CPIC recommends an alternative hormonal therapy such as an aromatase inhibitor. If tamoxifen must be used, the guideline notes 40 mg/day with endoxifen monitoring as an option where an aromatase inhibitor is contraindicated.",
+      "tier": 1,
+      "source": "https://cpicpgx.org/guidelines/cpic-guideline-for-tamoxifen-based-on-cyp2d6-genotype/",
+      "citation": "Goetz MP et al. CPIC Guideline for CYP2D6 and Tamoxifen Therapy. Clin Pharmacol Ther 2018;103(5):770-777.",
+      "evidence_note": "THE ANCHOR RULE. Verify the exact wording in CPIC Table 1 before use. Note the guideline's scope is breast cancer.",
+      "verified": false
+    },
+    {
+      "id": "PGX-CYP2D6-TAM-IM",
+      "gene": "CYP2D6",
+      "phenotypes": ["Intermediate Metabolizer"],
+      "drug": "tamoxifen",
+      "severity": "note",
+      "action": "Lower endoxifen concentrations than normal metabolizers. CPIC classifies activity score 1.0 as normal or intermediate and notes that controversy remains; consider an alternative hormonal therapy and avoid CYP2D6 inhibitors.",
+      "tier": 1,
+      "source": "https://cpicpgx.org/guidelines/cpic-guideline-for-tamoxifen-based-on-cyp2d6-genotype/",
+      "evidence_note": "CPIC explicitly flags this phenotype as contested. Represent the uncertainty rather than resolving it.",
+      "verified": false
+    },
+    {
+      "id": "PGX-CYP2D6-TAM-UM",
+      "gene": "CYP2D6",
+      "phenotypes": ["Ultrarapid Metabolizer"],
+      "drug": "tamoxifen",
+      "severity": "note",
+      "action": "Standard dosing is recommended. Avoid moderate and strong CYP2D6 inhibitors.",
+      "tier": 1,
+      "source": "https://cpicpgx.org/guidelines/cpic-guideline-for-tamoxifen-based-on-cyp2d6-genotype/",
+      "verified": false
+    },
+    {
+      "id": "PGX-CYP2D6-TAM-NM",
+      "gene": "CYP2D6",
+      "phenotypes": ["Normal Metabolizer"],
+      "drug": "tamoxifen",
+      "severity": "none",
+      "action": "Standard dosing. Avoid moderate and strong CYP2D6 inhibitors.",
+      "tier": 1,
+      "source": "https://cpicpgx.org/guidelines/cpic-guideline-for-tamoxifen-based-on-cyp2d6-genotype/",
+      "verified": false
+    },
+    {
+      "id": "PGX-BCHE-SUX",
+      "gene": "BCHE",
+      "phenotypes": ["Poor Metabolizer", "Intermediate Metabolizer"],
+      "drug": "succinylcholine",
+      "severity": "caution",
+      "action": "Reduced butyrylcholinesterase activity prolongs succinylcholine effect. Anaesthesia should be informed before induction.",
+      "tier": 2,
+      "source": "https://www.clinpgx.org/",
+      "evidence_note": "SECONDARY ANCHOR, AND A KNOWN GAP. PharmCAT does not call BCHE, so this rule will never fire from our pipeline. We keep it to show the architecture supports the gene and to make the coverage gap explicit. Report it as a limitation, not a feature.",
+      "verified": false
+    },
+    {
+      "id": "PGX-CYP2C9-VKORC1-WARF",
+      "gene": "CYP2C9",
+      "companion_gene": "VKORC1",
+      "phenotypes": ["Poor Metabolizer", "Intermediate Metabolizer"],
+      "drug": "warfarin",
+      "severity": "caution",
+      "action": "Reduced warfarin clearance. A lower starting dose is indicated. Use the CPIC dosing algorithm for the specific dose.",
+      "tier": 1,
+      "source": "https://cpicpgx.org/guidelines/guideline-for-warfarin-and-cyp2c9-and-vkorc1/",
+      "verified": false
+    },
+    {
+      "id": "PGX-VKORC1-WARF-SENS",
+      "gene": "VKORC1",
+      "phenotypes": ["Increased Sensitivity"],
+      "drug": "warfarin",
+      "severity": "caution",
+      "action": "Increased warfarin sensitivity. Combine with CYP2C9 status in the CPIC dosing algorithm.",
+      "tier": 1,
+      "source": "https://cpicpgx.org/guidelines/guideline-for-warfarin-and-cyp2c9-and-vkorc1/",
+      "verified": false
+    },
+    {
+      "id": "PGX-CYP2D6-ONDAN-UM",
+      "gene": "CYP2D6",
+      "phenotypes": ["Ultrarapid Metabolizer"],
+      "drug": "ondansetron",
+      "severity": "caution",
+      "action": "Ultrarapid metabolism reduces ondansetron efficacy. Select an alternative antiemetic not metabolized by CYP2D6.",
+      "tier": 1,
+      "source": "https://cpicpgx.org/guidelines/cpic-guideline-for-ondansetron-and-tropisetron-based-on-cyp2d6-genotype/",
+      "evidence_note": "Note the interaction with the tamoxifen rules: one CYP2D6 result drives two different drug decisions in opposite directions. Good demo material.",
+      "verified": false
+    },
+    {
+      "id": "PGX-UGT1A1-IRINO",
+      "gene": "UGT1A1",
+      "phenotypes": ["Poor Metabolizer"],
+      "drug": "irinotecan",
+      "severity": "caution",
+      "action": "Reduced UGT1A1 activity increases the risk of severe neutropenia. A reduced starting dose is indicated.",
+      "tier": 1,
+      "source": "https://cpicpgx.org/guidelines/",
+      "verified": false
+    },
+    {
+      "id": "PGX-SLCO1B1-SIMVA",
+      "gene": "SLCO1B1",
+      "phenotypes": ["Poor Metabolizer", "Intermediate Metabolizer", "Decreased Sensitivity"],
+      "drug": "simvastatin",
+      "severity": "caution",
+      "action": "Decreased transporter function increases myopathy risk. Consider an alternative statin or a lower dose.",
+      "tier": 1,
+      "source": "https://cpicpgx.org/guidelines/cpic-guideline-for-statins/",
+      "verified": false
+    },
+    {
+      "id": "PGX-CYP2D6-RUCA",
+      "gene": "CYP2D6",
+      "phenotypes": ["Poor Metabolizer", "Intermediate Metabolizer", "Ultrarapid Metabolizer"],
+      "drug": "rucaparib",
+      "severity": "none",
+      "action": "No dose adjustment. Although the label names CYP2D6 as the principal metabolizing enzyme, population pharmacokinetic analysis found comparable clearance across CYP2D6 phenotypes.",
+      "tier": 3,
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6585632",
+      "evidence_note": "NEGATIVE CONTROL. Pairs directly against the tamoxifen rules: same gene, same phenotype, opposite conclusion. This is the sharpest single point the project can make.",
+      "verified": false
+    },
+    {
+      "id": "PGX-CYP2C9-ERDA-PM",
+      "gene": "CYP2C9",
+      "phenotypes": ["Poor Metabolizer"],
+      "drug": "erdafitinib",
+      "severity": "caution",
+      "action": "Reduced CYP2C9 function. Increased erdafitinib exposure is predicted. Monitor closely for adverse reactions.",
+      "tier": 2,
+      "source": "https://dailymed.nlm.nih.gov/",
+      "evidence_note": "Based on PBPK simulation. The label states no clinical data exist for this genotype.",
+      "verified": false
+    },
+    {
+      "id": "PGX-CYP2C8-PACLI",
+      "gene": "CYP2C8",
+      "phenotypes": ["Poor Metabolizer", "Intermediate Metabolizer"],
+      "drug": "paclitaxel",
+      "severity": "none",
+      "action": "Research-level association only. No guideline exists and no action is indicated.",
+      "tier": 3,
+      "source": "https://www.clinpgx.org/",
+      "verified": false
+    }
+  ]
+}
